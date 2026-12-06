@@ -1,0 +1,16 @@
+// Автор: Слезкин Илья Андреевич, ЭФБО-07-25
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.45, ranksep=0.5];
+node [shape=record, style="filled", fontname="Times New Roman", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman", fontsize=9, color="#555555"];
+p [label="{«record» EmployeePerformance|- salary double\l- kpiPercent double\l- rating int\l- years int\l|+ salary(), kpiPercent(), rating(), years()\l}"];
+c [label="{BonusCalculator|+ KPI_BOUNDARY = 90.0 (вариант 4)\l|+ calculate(EmployeePerformance) double\l}"];
+t [label="{BonusCalculatorTest|16 тестовых методов\l|отклонение (R2): negativeSalary, negativeKpi,\l   ratingZero, ratingSix, negativeYears\lграницы (R3): boundaryAtEightyPercent,\l   boundaryAtNinetyPercent, zeroSalary, ratingOne,\l   yearsFive, yearsSix\lкомпозиция (R1): rateCompositionTest, ratingFive\lнезависимость (R4): testOrderIndependenceTest\l@ParameterizedTest: kpiBoundaryTable\lвариант Б: addKpiBoundaryTest(double)\l}"];
+r [label="{BonusCsvRunner|+ main(String[])\l+ run(Path, BonusCalculator) int\l}"];
+s [label="{SelfCheck|+ main(String[])\l- check(String, BooleanSupplier)\l- kpiBoundary(double) boolean\l}"];
+c -> p [label="uses",style=dashed,arrowhead=open];
+t -> c [label="tests",style=dashed,arrowhead=open];
+s -> c [label="18 + 4 проверки",style=dashed,arrowhead=open];
+r -> c [label="строки CSV",style=dashed,arrowhead=open];
+s -> r [label="data-driven прогон",style=dashed,arrowhead=open];
+}
